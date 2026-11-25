@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Yireo\RemoveMollieEndpointsRest\Test\Integration;
 
+use Magento\Framework\Interception\DefinitionInterface;
 use Magento\Framework\Interception\PluginListInterface;
 use Magento\TestFramework\Helper\Bootstrap;
 use Magento\Webapi\Model\Config\Converter;
@@ -15,9 +16,12 @@ class RemoveMollieRoutesTest extends TestCase
 {
     public function testPluginIsRegistered(): void
     {
-        $plugin = Bootstrap::getObjectManager()->get(PluginListInterface::class)
-            ->getPlugin(Reader::class, 'Yireo_RemoveMollieEndpointsRest::removeMollieRoutes');
-        $this->assertInstanceOf(RemoveMollieRoutes::class, $plugin);
+        $pluginCode = 'Yireo_RemoveMollieEndpointsRest::removeMollieRoutes';
+        $pluginList = Bootstrap::getObjectManager()->get(PluginListInterface::class);
+        $next = $pluginList->getNext(Reader::class, 'read');
+
+        $this->assertContains($pluginCode, $next[DefinitionInterface::LISTENER_AFTER] ?? []);
+        $this->assertInstanceOf(RemoveMollieRoutes::class, $pluginList->getPlugin(Reader::class, $pluginCode));
     }
 
     public function testWebapiConfigContainsNoMollieRoutes(): void
