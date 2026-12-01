@@ -1,25 +1,66 @@
 {
-  "name": "yireo/magento2-remove-mollie-endpoints-rest",
-  "version": "1.0.0",
-  "description": "Magento 2 module to remove the REST API endpoints that are added by the Mollie Payment extension",
-  "type": "magento2-module",
-  "require": {
-    "ext-pcre": "*",
-    "magento/framework": "^103.0",
-    "magento/module-webapi": "^100.4"
-  },
-  "require-dev": {
-    "phpunit/phpunit": "^10.5"
-  },
-  "license": [
-    "OSL-3.0"
-  ],
-  "autoload": {
-    "files": [
-      "registration.php"
+    "name": "yireo/magento2-remove-mollie-endpoints-rest",
+    "version": "1.0.0",
+    "license": "OSL-3.0",
+    "type": "magento2-module",
+    "homepage": "https://github.com/yireo/Yireo_RemoveMollieEndpointsRest",
+    "description": "Magento 2 module to remove the REST API endpoints that are added by the Mollie Payment extension",
+    "keywords": [
+        "magento",
+        "magento2",
+        "mollie",
+        "rest",
+        "webapi",
+        "security"
     ],
-    "psr-4": {
-      "Yireo\\RemoveMollieEndpointsRest\\": ""
-    }
-  }
+    "authors": [
+        {
+            "name": "Jisse Reitsma",
+            "email": "jisse@yireo.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/yireo/Yireo_RemoveMollieEndpointsRest/issues",
+        "source": "https://github.com/yireo/Yireo_RemoveMollieEndpointsRest"
+    },
+    "require": {
+        "php": ">=8.2 <8.6",
+        "ext-pcre": "*",
+        "magento/framework": "^102.0 || ^103.0",
+        "magento/module-webapi": "^100.4"
+    },
+    "require-dev": {
+        "mollie/magento2": "^2.0 || ^3.0",
+        "phpunit/phpunit": "^10.5",
+        "yireo/magento2-integration-test-helper": "~0.0"
+    },
+    "suggest": {
+        "yireo/magento2-remove-mollie-endpoints-graph-ql": "Also remove the GraphQL endpoints of Mollie"
+    },
+    "autoload": {
+        "psr-4": {
+            "Yireo\\RemoveMollieEndpointsRest\\": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/jissereitsma"
+        },
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/yireo"
+        },
+        {
+            "type": "paypal",
+            "url": "https://www.paypal.me/yireo"
+        },
+        {
+            "type": "other",
+            "url": "https://www.buymeacoffee.com/jissereitsma"
+        }
+    ]
 }
