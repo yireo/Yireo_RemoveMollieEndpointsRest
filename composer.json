@@ -13,21 +13,15 @@
         "webapi",
         "security"
     ],
-    "authors": [
-        {
-            "name": "Jisse Reitsma",
-            "email": "jisse@yireo.com"
-        }
-    ],
     "support": {
         "issues": "https://github.com/yireo/Yireo_RemoveMollieEndpointsRest/issues",
         "source": "https://github.com/yireo/Yireo_RemoveMollieEndpointsRest"
     },
     "require": {
-        "php": ">=8.2 <8.6",
         "ext-pcre": "*",
         "magento/framework": "^102.0 || ^103.0",
-        "magento/module-webapi": "^100.4"
+        "magento/module-webapi": "^100.4",
+        "php": ">=8.2 <8.6"
     },
     "require-dev": {
         "mollie/magento2": "^2.0 || ^3.0",
